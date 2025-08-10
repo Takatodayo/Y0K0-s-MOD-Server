@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.20.1 MODサーバー - MODリスト</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'メイリオ', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .stats {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .category-header {
+            padding: 20px;
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-header::before {
+            content: attr(data-icon);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            opacity: 0.3;
+        }
+        
+        /* カテゴリー別の色 */
+        .combat { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .tech { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .magic { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .world { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .utility { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .food { background: linear-gradient(135deg, #f8b500 0%, #fceabb 100%); }
+        .dimension { background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%); }
+        .decoration { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .library { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        
+        .mod-list {
+            padding: 20px;
+        }
+        
+        .mod-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+        
+        .mod-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .combat-mod { border-left-color: #f5576c; }
+        .tech-mod { border-left-color: #00f2fe; }
+        .magic-mod { border-left-color: #38f9d7; }
+        .world-mod { border-left-color: #fee140; }
+        .utility-mod { border-left-color: #330867; }
+        .food-mod { border-left-color: #f8b500; }
+        .dimension-mod { border-left-color: #4a00e0; }
+        .decoration-mod { border-left-color: #ff9a9e; }
+        .library-mod { border-left-color: #fed6e3; }
+        
+        .mod-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .mod-desc {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .highlight {
+            background: #fffacd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #d35400;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 1.20.1 MODサーバー - 導入MODリスト</h1>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">90+</div>
+                <div class="stat-label">総MOD数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">9</div>
+                <div class="stat-label">カテゴリー</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">7</div>
+                <div class="stat-label">ボス追加</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">新ディメンション</div>
+            </div>
+        </div>
+        
+        <div class="category-grid">
+            <!-- 戦闘・武器 -->
+            <div class="category-card">
+                <div class="category-header combat" data-icon="⚔️">
+                    戦闘・武器・防具
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item combat-mod">
+                        <div class="mod-name">WeaponMaster <span class="highlight">重要</span></div>
+                        <div class="mod-desc">レベル制武器システム。剣・レイピア・大鎌・長柄武器が成長</div>
+                    </div>
+                    <div class="mod-item combat-mod">
+                        <div class="mod-name">L2 Hostility <span class="highlight">重要</span></div>
+                        <div class="mod-desc">敵モブ強化システム。レベルと特性でチャレンジング</div>
+                    </div>
+                    <div class="mod-item combat-mod">
+                        <div class="mod-name">L2 Complements</div>
+                        <div class="mod-desc">L2システムの追加要素</div>
+                    </div>
+                    <div class="mod-item combat-mod">
+                        <div class="mod-name">L2 Artifacts</div>
+                        <div class="mod-desc">特殊効果付きアーティファクト</div>
+                    </div>
+                    <div class="mod-item combat-mod">
+                        <div class="mod-name">TaCZ (Timeless and Classics Zero)</div>
+                        <div class="mod-desc">リアルな銃器MOD</div>
+                    </div>
+                    <div class="mod-item combat-mod">
+                        <div class="mod-name">Iron's Spellbooks</div>
+                        <div class="mod-desc">魔法システムと呪文書</div>
+                    </div>
+                    <div class="mod-item combat-mod">
+                        <div class="mod-name">Draconic Evolution</div>
+                        <div class="mod-desc">超強力エンドゲーム装備</div>
+                    </div>
+                    <div class="mod-item combat-mod">
+                        <div class="mod-name">Travel Optics</div>
+                        <div class="mod-desc">移動特化装備</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 工業・テクノロジー -->
+            <div class="category-card">
+                <div class="category-header tech" data-icon="⚙️">
+                    工業・テクノロジー
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item tech-mod">
+                        <div class="mod-name">Create <span class="highlight">主要</span></div>
+                        <div class="mod-desc">歯車と機械の自動化MOD</div>
+                    </div>
+                    <div class="mod-item tech-mod">
+                        <div class="mod-name">Applied Energistics 2</div>
+                        <div class="mod-desc">高度なアイテム管理システム</div>
+                    </div>
+                    <div class="mod-item tech-mod">
+                        <div class="mod-name">Industrial Foregoing</div>
+                        <div class="mod-desc">産業自動化機械</div>
+                    </div>
+                    <div class="mod-item tech-mod">
+                        <div class="mod-name">Immersive Engineering</div>
+                        <div class="mod-desc">リアルな工業機械</div>
+                    </div>
+                    <div class="mod-item tech-mod">
+                        <div class="mod-name">Thermal Series</div>
+                        <div class="mod-desc">熱エネルギー系機械（Foundation, Expansion, Dynamics）</div>
+                    </div>
+                    <div class="mod-item tech-mod">
+                        <div class="mod-name">EnderIO</div>
+                        <div class="mod-desc">エンダー技術の機械</div>
+                    </div>
+                    <div class="mod-item tech-mod">
+                        <div class="mod-name">Tinkers' Construct</div>
+                        <div class="mod-desc">カスタマイズ可能な道具作成</div>
+                    </div>
+                    <div class="mod-item tech-mod">
+                        <div class="mod-name">Deep Mob Learning Reloaded</div>
+                        <div class="mod-desc">モブデータ学習で資源生成</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ボス・ダンジョン -->
+            <div class="category-card">
+                <div class="category-header magic" data-icon="🏰">
+                    ボス・ダンジョン
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item magic-mod">
+                        <div class="mod-name">L_Ender's Cataclysm <span class="highlight">主要</span></div>
+                        <div class="mod-desc">7体の強大なボスと専用ダンジョン</div>
+                    </div>
+                    <div class="mod-item magic-mod">
+                        <div class="mod-name">Ice and Fire</div>
+                        <div class="mod-desc">ドラゴンとファンタジー生物</div>
+                    </div>
+                    <div class="mod-item magic-mod">
+                        <div class="mod-name">Twilight Forest</div>
+                        <div class="mod-desc">黄昏の森ディメンション</div>
+                    </div>
+                    <div class="mod-item magic-mod">
+                        <div class="mod-name">Alex's Caves</div>
+                        <div class="mod-desc">特殊な洞窟バイオーム</div>
+                    </div>
+                    <div class="mod-item magic-mod">
+                        <div class="mod-name">Dungeons Arise</div>
+                        <div class="mod-desc">巨大構造物生成</div>
+                    </div>
+                    <div class="mod-item magic-mod">
+                        <div class="mod-name">Dungeon Crawl</div>
+                        <div class="mod-desc">ダンジョン追加</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ワールド生成 -->
+            <div class="category-card">
+                <div class="category-header world" data-icon="🌍">
+                    ワールド・探検
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item world-mod">
+                        <div class="mod-name">Lost Cities</div>
+                        <div class="mod-desc">廃墟都市の生成</div>
+                    </div>
+                    <div class="mod-item world-mod">
+                        <div class="mod-name">Explorify</div>
+                        <div class="mod-desc">探検要素の追加</div>
+                    </div>
+                    <div class="mod-item world-mod">
+                        <div class="mod-name">Waystones</div>
+                        <div class="mod-desc">テレポート石碑</div>
+                    </div>
+                    <div class="mod-item world-mod">
+                        <div class="mod-name">JourneyMap</div>
+                        <div class="mod-desc">マップMOD</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ユーティリティ -->
+            <div class="category-card">
+                <div class="category-header utility" data-icon="🛠️">
+                    便利系・QoL
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item utility-mod">
+                        <div class="mod-name">JEI (Just Enough Items)</div>
+                        <div class="mod-desc">レシピ検索システム</div>
+                    </div>
+                    <div class="mod-item utility-mod">
+                        <div class="mod-name">Sophisticated Backpacks</div>
+                        <div class="mod-desc">高機能バックパック</div>
+                    </div>
+                    <div class="mod-item utility-mod">
+                        <div class="mod-name">Iron Chests</div>
+                        <div class="mod-desc">大容量チェスト</div>
+                    </div>
+                    <div class="mod-item utility-mod">
+                        <div class="mod-name">Elevator Mod</div>
+                        <div class="mod-desc">エレベーターブロック</div>
+                    </div>
+                    <div class="mod-item utility-mod">
+                        <div class="mod-name">Time in a Bottle</div>
+                        <div class="mod-desc">時間加速アイテム</div>
+                    </div>
+                    <div class="mod-item utility-mod">
+                        <div class="mod-name">Curios API</div>
+                        <div class="mod-desc">アクセサリースロット追加</div>
+                    </div>
+                    <div class="mod-item utility-mod">
+                        <div class="mod-name">Jade</div>
+                        <div class="mod-desc">ブロック情報表示</div>
+                    </div>
+                    <div class="mod-item utility-mod">
+                        <div class="mod-name">AppleSkin</div>
+                        <div class="mod-desc">満腹度可視化</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 農業・食料 -->
+            <div class="category-card">
+                <div class="category-header food" data-icon="🌾">
+                    農業・食料
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item food-mod">
+                        <div class="mod-name">Pam's HarvestCraft 2</div>
+                        <div class="mod-desc">大量の作物と料理追加</div>
+                    </div>
+                    <div class="mod-item food-mod">
+                        <div class="mod-name">Nutritional Balance</div>
+                        <div class="mod-desc">栄養バランスシステム</div>
+                    </div>
+                    <div class="mod-item food-mod">
+                        <div class="mod-name">Hunger Overhaul</div>
+                        <div class="mod-desc">空腹システム改善</div>
+                    </div>
+                    <div class="mod-item food-mod">
+                        <div class="mod-name">Spice of Life: Apple Pie</div>
+                        <div class="mod-desc">食事多様性ボーナス</div>
+                    </div>
+                    <div class="mod-item food-mod">
+                        <div class="mod-name">Botany Pots</div>
+                        <div class="mod-desc">植木鉢での自動栽培</div>
+                    </div>
+                    <div class="mod-item food-mod">
+                        <div class="mod-name">Botany Pots Ore Planting</div>
+                        <div class="mod-desc">鉱石栽培システム</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ディメンション -->
+            <div class="category-card">
+                <div class="category-header dimension" data-icon="🌌">
+                    ディメンション・宇宙
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item dimension-mod">
+                        <div class="mod-name">Ad Astra</div>
+                        <div class="mod-desc">宇宙探索と惑星開拓</div>
+                    </div>
+                    <div class="mod-item dimension-mod">
+                        <div class="mod-name">The Aether</div>
+                        <div class="mod-desc">天界ディメンション</div>
+                    </div>
+                    <div class="mod-item dimension-mod">
+                        <div class="mod-name">The Undergarden</div>
+                        <div class="mod-desc">地下世界ディメンション</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 装飾・建築 -->
+            <div class="category-card">
+                <div class="category-header decoration" data-icon="🏠">
+                    装飾・建築
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item decoration-mod">
+                        <div class="mod-name">Chisels and Bits</div>
+                        <div class="mod-desc">ブロック細工</div>
+                    </div>
+                    <div class="mod-item decoration-mod">
+                        <div class="mod-name">Framed Blocks</div>
+                        <div class="mod-desc">カスタムフレームブロック</div>
+                    </div>
+                    <div class="mod-item decoration-mod">
+                        <div class="mod-name">Macaw's Doors</div>
+                        <div class="mod-desc">装飾ドア追加</div>
+                    </div>
+                    <div class="mod-item decoration-mod">
+                        <div class="mod-name">Macaw's Furniture</div>
+                        <div class="mod-desc">家具追加</div>
+                    </div>
+                    <div class="mod-item decoration-mod">
+                        <div class="mod-name">Refurbished Furniture</div>
+                        <div class="mod-desc">リメイク家具</div>
+                    </div>
+                    <div class="mod-item decoration-mod">
+                        <div class="mod-name">Create Deco</div>
+                        <div class="mod-desc">Create用装飾ブロック</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 経済・その他 -->
+            <div class="category-card">
+                <div class="category-header library" data-icon="💰">
+                    経済・その他
+                </div>
+                <div class="mod-list">
+                    <div class="mod-item library-mod">
+                        <div class="mod-name">Lightman's Currency</div>
+                        <div class="mod-desc">通貨システムと商店</div>
+                    </div>
+                    <div class="mod-item library-mod">
+                        <div class="mod-name">Gravestone Mod</div>
+                        <div class="mod-desc">死亡時墓石生成</div>
+                    </div>
+                    <div class="mod-item library-mod">
+                        <div class="mod-name">Polymorph</div>
+                        <div class="mod-desc">レシピ競合解決</div>
+                    </div>
+                    <div class="mod-item library-mod">
+                        <div class="mod-name">AI Improvements</div>
+                        <div class="mod-desc">AI最適化</div>
+                    </div>
+                    <div class="mod-item library-mod">
+                        <div class="mod-name">AttributeFix</div>
+                        <div class="mod-desc">属性値修正</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>総MOD数: 90+ | サーバー期間: 1ヶ月限定 | バージョン: Minecraft 1.20.1 Forge</p>
+            <p>© 2024 友人サーバー - 楽しいゲームライフを！</p>
+        </div>
+    </div>
+</body>
+</html>
